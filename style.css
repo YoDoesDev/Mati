@@ -858,6 +858,19 @@ button {
     display: none;
 }
 
+.mobile-nav {
+    display: none;
+}
+
+:focus-visible {
+    outline: 3px solid var(--terra);
+    outline-offset: 3px;
+}
+
+html {
+    scroll-padding-top: 92px;
+}
+
 @media(max-width:850px) {
     .links {
         gap: 14px;
@@ -889,7 +902,7 @@ button {
     }
 }
 
-@media(max-width:580px) {
+@media(max-width:700px) {
     .nav {
         min-height: 68px;
         gap: 12px;
@@ -899,8 +912,48 @@ button {
         display: none;
     }
 
+    .mobile-nav {
+        display: block;
+        position: relative;
+    }
+
     .mobile-menu {
         display: inline-grid;
+        list-style: none;
+    }
+
+    .mobile-menu::-webkit-details-marker {
+        display: none;
+    }
+
+    .mobile-links {
+        position: absolute;
+        top: calc(100% + 16px);
+        right: 0;
+        width: min(260px, calc(100vw - 32px));
+        padding: 8px 16px;
+        background: var(--cream);
+        border-bottom: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        gap: 0;
+        z-index: 30;
+    }
+
+    .mobile-nav[open] .mobile-links {
+        display: flex;
+    }
+
+    .mobile-links a {
+        color: var(--ink);
+        text-decoration: none;
+        letter-spacing: .03em;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .mobile-links a:last-child {
+        border-bottom: 0;
     }
 
     .nav-actions {
@@ -995,5 +1048,13 @@ button {
 
     .drawer {
         padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
 }

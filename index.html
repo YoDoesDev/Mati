@@ -34,7 +34,15 @@
         <button type="button" class="cartbtn" id="cartBtn">
           Bag <span id="cartCount">0</span>
         </button>
-        <button type="button" class="iconbtn mobile-menu" id="mobileMenuBtn" aria-label="Open navigation" aria-controls="primaryNav" aria-expanded="false">☰</button>
+        <details class="mobile-nav" id="mobileNav">
+          <summary class="iconbtn mobile-menu" aria-label="Open navigation" aria-controls="mobileNavLinks">☰</summary>
+          <nav class="mobile-links" id="mobileNavLinks" aria-label="Mobile navigation">
+            <a href="#shop">Shop all</a>
+            <a href="#categories">Collections</a>
+            <a href="#story">Our story</a>
+            <a href="#journal">Craft journal</a>
+          </nav>
+        </details>
       </div>
     </div>
   </header>
