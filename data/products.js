@@ -56,13 +56,13 @@ const products = [
   { 
     id: 6, 
     name: 'Handcrafted Bead Jewellery', 
-    category: 'Bags', 
+    category: 'Jewellery', 
     price: 749, 
     maker: 'Independent maker', 
     region: 'Southern India', 
     tag: 'Everyday essential', 
     img: 'https://goswadeshi.in/cdn/shop/products/gctissneck150-_281_29.jpg?v=1643886155', 
-    desc: 'A versatile tote for daily use. The final product listing would include exact dimensions, material and maker information.' },
+    desc: 'A handcrafted bead accessory for everyday styling. The final product listing would include material and maker information.' },
   { 
     id: 7, 
     name: 'Grass-Woven Storage Basket', 

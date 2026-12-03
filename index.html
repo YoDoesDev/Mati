@@ -14,12 +14,12 @@
 
   <header class="header">
     <div class="wrap nav">
-      <a class="brand" href="#">
+      <a class="brand" href="#top" aria-label="MATI home">
         <span class="logo">MATI</span>
         <span class="tag">MADE BY HAND · ROOTED IN CULTURE</span>
       </a>
 
-      <nav class="links" aria-label="Primary navigation">
+      <nav class="links" id="primaryNav" aria-label="Primary navigation">
         <a href="#shop">Shop all</a>
         <a href="#categories">Collections</a>
         <a href="#story">Our story</a>
@@ -27,20 +27,20 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="iconbtn" id="searchBtn" aria-label="Search">⌕</button>
-        <button type="button" class="iconbtn" id="wishlistBtn" aria-label="Wishlist">
+        <button type="button" class="iconbtn" id="searchBtn" aria-label="Search products">⌕</button>
+        <button type="button" class="iconbtn" id="wishlistBtn" aria-label="Show wishlist" aria-controls="shop">
           ♡ <span id="wishCount" style="font-size:10px">0</span>
         </button>
         <button type="button" class="cartbtn" id="cartBtn">
           Bag <span id="cartCount">0</span>
         </button>
-        <button type="button" class="iconbtn mobile-menu" id="mobileMenuBtn" aria-label="Jump to categories">☰</button>
+        <button type="button" class="iconbtn mobile-menu" id="mobileMenuBtn" aria-label="Open navigation" aria-controls="primaryNav" aria-expanded="false">☰</button>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero wrap">
+    <section class="hero wrap" id="top">
       <div class="hero-grid">
         <div class="hero-copy">
           <span class="eyebrow">A little piece of India, for your everyday</span>
@@ -66,19 +66,19 @@
 
       <div class="category-grid">
         <a class="category" href="#shop" data-category="Jewellery">
-          <img src="https://goswadeshi.in/cdn/shop/files/82c_1800x1800.jpg?v=1735570161" alt="Handcrafted traditional jewellery">
+          <img src="https://goswadeshi.in/cdn/shop/files/82c_1800x1800.jpg?v=1735570161" alt="Handcrafted traditional jewellery" onerror="this.onerror=null;this.src='./assets/product-placeholder.svg'">
           <span>Jewellery</span>
         </a>
         <a class="category" href="#shop" data-category="Bags">
-          <img src="https://sumaavi.in/cdn/shop/files/BGP00035.jpg?v=1731566075" alt="Handmade fabric and craft bags">
+          <img src="https://sumaavi.in/cdn/shop/files/BGP00035.jpg?v=1731566075" alt="Handmade fabric and craft bags" onerror="this.onerror=null;this.src='./assets/product-placeholder.svg'">
           <span>Bags &amp; carry</span>
         </a>
         <a class="category" href="#shop" data-category="Home">
-          <img src="https://themeghalayanage.store/cdn/shop/files/PER_8573_S.jpg?v=1741849809&width=940" alt="Handwoven home and living craft">
+          <img src="https://themeghalayanage.store/cdn/shop/files/PER_8573_S.jpg?v=1741849809&width=940" alt="Handwoven home and living craft" onerror="this.onerror=null;this.src='./assets/product-placeholder.svg'">
           <span>Home &amp; living</span>
         </a>
         <a class="category" href="#shop" data-category="Art">
-          <img src="https://urliutsav.com/cdn/shop/files/warli-wall-art1.jpg?v=1719558674" alt="Traditional Indian folk art">
+          <img src="https://urliutsav.com/cdn/shop/files/warli-wall-art1.jpg?v=1719558674" alt="Traditional Indian folk art" onerror="this.onerror=null;this.src='./assets/product-placeholder.svg'">
           <span>Art &amp; objects</span>
         </a>
       </div>
@@ -101,6 +101,7 @@
           <button type="button" class="filter" data-category="Bags">Bags</button>
           <button type="button" class="filter" data-category="Home">Home</button>
           <button type="button" class="filter" data-category="Art">Art</button>
+          <button type="button" class="filter" data-category="Agriculture">Farm goods</button>
         </div>
         <input type="search" class="search" id="search" placeholder="Search the collection…">
       </div>
@@ -110,7 +111,7 @@
 
     <section class="wrap">
       <div class="story" id="story">
-        <img src="https://themeghalayanage.store/cdn/shop/files/PER_8573_S.jpg?v=1741849809&width=940" alt="Handwoven bamboo craft product">
+        <img src="https://themeghalayanage.store/cdn/shop/files/PER_8573_S.jpg?v=1741849809&width=940" alt="Handwoven bamboo craft product" onerror="this.onerror=null;this.src='./assets/product-placeholder.svg'">
         <div class="story-copy">
           <span class="eyebrow">The thought behind MATI</span>
           <h2>Not just things.<br>Stories you can keep.</h2>
@@ -132,7 +133,7 @@
 
       <div class="artisan-row">
         <article class="artisan">
-          <img src="https://urliutsav.com/cdn/shop/files/warli-wall-art1.jpg?v=1719558674" alt="Warli-inspired folk art">
+          <img src="https://urliutsav.com/cdn/shop/files/warli-wall-art1.jpg?v=1719558674" alt="Warli-inspired folk art" onerror="this.onerror=null;this.src='./assets/product-placeholder.svg'">
           <div>
             <span class="maker">ART &amp; STORYTELLING</span>
             <h3>Art that speaks in symbols</h3>
@@ -140,7 +141,7 @@
           </div>
         </article>
         <article class="artisan">
-          <img src="https://themeghalayanage.store/cdn/shop/files/PER_8573_S.jpg?v=1741849809&width=940" alt="Handwoven bamboo basket">
+          <img src="https://themeghalayanage.store/cdn/shop/files/PER_8573_S.jpg?v=1741849809&width=940" alt="Handwoven bamboo basket" onerror="this.onerror=null;this.src='./assets/product-placeholder.svg'">
           <div>
             <span class="maker">NATURAL MATERIALS</span>
             <h3>Beauty in the everyday</h3>
@@ -148,7 +149,7 @@
           </div>
         </article>
         <article class="artisan">
-          <img src="https://goswadeshi.in/cdn/shop/files/82c_1800x1800.jpg?v=1735570161" alt="Handcrafted necklace">
+          <img src="https://goswadeshi.in/cdn/shop/files/82c_1800x1800.jpg?v=1735570161" alt="Handcrafted necklace" onerror="this.onerror=null;this.src='./assets/product-placeholder.svg'">
           <div>
             <span class="maker">HANDMADE ADORNMENT</span>
             <h3>Small details, lasting stories</h3>
@@ -298,6 +299,6 @@
       </form>
     </div>
   </div>
+  <script src="main.js" type="module"></script>
 </body>
-  <script src="main.js" type="module" defer></script>
 </html>

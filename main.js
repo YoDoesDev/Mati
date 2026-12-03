@@ -71,7 +71,7 @@ function renderProducts() {
         return `
           <article class="product" data-id="${p.id}">
             <div class="product-photo">
-              <img src="${p.img}" alt="${p.name}" loading="lazy" data-action="open">
+              <img src="${p.img}" alt="${p.name}" loading="lazy" data-action="open" onerror="this.onerror=null;this.src='./assets/product-placeholder.svg'">
               <span class="pill">${p.tag}</span>
               <button
                 type="button"
@@ -105,11 +105,13 @@ function showWishlist() {
   const searchEl = document.getElementById("search");
   if (searchEl) searchEl.value = "";
   renderProducts();
+  document.getElementById("wishlistBtn")?.setAttribute("aria-pressed", "true");
   document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
 }
 
 function setCategory(category, activeBtn = null) {
   showingWishlist = false;
+  document.getElementById("wishlistBtn")?.setAttribute("aria-pressed", "false");
   activeCategory = category;
 
   const filterButtons = [...document.querySelectorAll("#categoryFilters .filter")];
@@ -144,7 +146,7 @@ function renderCart() {
     .map(
       ({ product, qty, lineTotal }) => `
         <div class="cart-item" data-id="${product.id}">
-          <img src="${product.img}" alt="${product.name}">
+          <img src="${product.img}" alt="${product.name}" onerror="this.onerror=null;this.src='./assets/product-placeholder.svg'">
           <div>
             <h4>${product.name}</h4>
             <small>${rupees(product.price)}</small>
@@ -195,7 +197,7 @@ function openProduct(id) {
   content.innerHTML = `
     <button type="button" class="close" id="closeProductBtn" style="float:right" aria-label="Close product details">×</button>
     <div class="modal-grid">
-      <img src="${p.img}" alt="${p.name}">
+      <img src="${p.img}" alt="${p.name}" onerror="this.onerror=null;this.src='./assets/product-placeholder.svg'">
       <div>
         <span class="eyebrow">${p.category} · ${p.region}</span>
         <h2>${p.name}</h2>
@@ -254,11 +256,34 @@ function bindEvents() {
   });
 
   document.getElementById("mobileMenuBtn")?.addEventListener("click", () => {
-    document.getElementById("categories")?.scrollIntoView({ behavior: "smooth" });
+    const nav = document.getElementById("primaryNav");
+    const button = document.getElementById("mobileMenuBtn");
+    const isOpen = nav?.classList.toggle("open") ?? false;
+    button?.setAttribute("aria-expanded", String(isOpen));
+    button?.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
   });
 
   document.getElementById("searchBtn")?.addEventListener("click", () => {
-    document.getElementById("search")?.focus();
+    const search = document.getElementById("search");
+    document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
+    window.setTimeout(() => search?.focus(), 350);
+  });
+
+  document.querySelectorAll("#primaryNav a").forEach((link) => {
+    link.addEventListener("click", () => {
+      document.getElementById("primaryNav")?.classList.remove("open");
+      document.getElementById("mobileMenuBtn")?.setAttribute("aria-expanded", "false");
+      document.getElementById("mobileMenuBtn")?.setAttribute("aria-label", "Open navigation");
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    closeCart();
+    closeProduct();
+    closeCheckout();
+    document.getElementById("primaryNav")?.classList.remove("open");
+    document.getElementById("mobileMenuBtn")?.setAttribute("aria-expanded", "false");
   });
 
   document.querySelectorAll("#categoryFilters .filter, .category[data-category], .textlink[data-category]").forEach((el) => {
